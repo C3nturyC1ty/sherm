@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Download Tool</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 min-h-screen flex items-center justify-center p-4">
+    <div class="bg-white rounded-xl shadow-lg p-6 sm:p-8 max-w-lg w-full text-center">
+        <h1 class="text-2xl sm:text-3xl font-extrabold mb-4 text-gray-800">File Download Tool</h1>
+        <p class="text-gray-600 mb-6">
+            Tap the button below to automatically generate and download the H.P. Lovecraft Reading Checklist file.
+        </p>
+        <button id="downloadButton" class="w-full bg-blue-600 text-white font-bold p-3 sm:p-4 rounded-xl shadow-md hover:bg-blue-700 transition-colors duration-200">
+            Download the Checklist File
+        </button>
+        <p id="downloadStatus" class="mt-4 text-sm text-gray-500 hidden">
+            Preparing file...
+        </p>
+    </div>
+
+    <script>
+        document.getElementById('downloadButton').addEventListener('click', () => {
+            const statusMessage = document.getElementById('downloadStatus');
+            statusMessage.textContent = 'Preparing your file...';
+            statusMessage.classList.remove('hidden');
+            
+            // The complete code for the checklist file
+            const fileContent = `
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>H.P. Lovecraft Reading Checklist</title>
+    <!-- Use Tailwind CSS for a modern, clean look -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f3f4f6;
+        }
+        .table-container {
+            max-height: 80vh;
+            overflow-y: auto;
+            border-radius: 0.5rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            background-color: white;
+        }
+        th {
+            cursor: pointer;
+            user-select: none;
+            position: sticky;
+            top: 0;
+            background-color: #e5e7eb;
+            z-index: 10;
+        }
+    </style>
+</head>
+<body class="p-4 sm:p-8 flex flex-col items-center min-h-screen">
+
+    <div class="max-w-6xl w-full">
+        <div class="bg-gray-800 text-white rounded-xl p-6 mb-8 text-center shadow-lg">
+            <h1 class="text-3xl sm:text-4xl font-extrabold mb-2 tracking-tight">H.P. Lovecraft Reading Checklist</h1>
+            <p class="text-lg text-gray-400">A chronological list of his complete fiction. Keep track of what you've read, rate them, and leave notes.</p>
+        </div>
+
+        <!-- Search and Controls -->
+        <div class="flex flex-col sm:flex-row gap-4 mb-6">
+            <input type="text" id="searchInput" placeholder="Search stories..." class="w-full sm:w-2/3 p-3 rounded-xl border border-gray-300 focus:outline-none focus:border-blue-500 shadow-sm">
+            <button id="clearButton" class="w-full sm:w-1/3 bg-red-500 hover:bg-red-600 text-white font-bold p-3 rounded-xl transition-colors duration-200 shadow-sm">
+                Clear All Selections & Data
+            </button>
+        </div>
+        
+        <!-- Table container with scrollbar -->
+        <div class="table-container">
+            <table class="w-full text-left border-collapse">
+                <thead class="text-gray-600 uppercase text-xs">
+                    <tr>
+                        <th id="titleHeader" class="p-4 font-semibold text-center sm:text-left">
+                            Title
+                            <span class="sort-icon ml-1 text-xs"></span>
+                        </th>
+                        <th id="yearHeader" class="p-4 font-semibold text-center sm:text-left">
+                            Year
+                            <span class="sort-icon ml-1 text-xs"></span>
+                        </th>
+                        <th class="p-4 font-semibold text-center">Read?</th>
+                        <th class="p-4 font-semibold text-center">Score (1-10)</th>
+                        <th class="p-4 font-semibold text-left">Comments</th>
+                    </tr>
+                </thead>
+                <tbody id="storyTableBody" class="divide-y divide-gray-200">
+                    <!-- Table rows will be inserted here by JavaScript -->
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script>
+        const stories = [
+            { title: "The Beast in the Cave", year: 1905 },
+            { title: "The Alchemist", year: 1908 },
+            { title: "The Tomb", year: 1917 },
+            { title: "Dagon", year: 1917 },
+            { title: "Polaris", year: 1918 },
+            { title: "Beyond the Wall of Sleep", year: 1919 },
+            { title: "Memory", year: 1919 },
+            { title: "Old Bugs", year: 1919 },
+            { title: "The Transition of Juan Romero", year: 1919 },
+            { title: "The Doom That Came to Sarnath", year: 1919 },
+            { title: "The Statement of Randolph Carter", year: 1919 },
+            { title: "The Street", year: 1920 },
+            { title: "Poetry and the Gods", year: 1920 },
+            { title: "The Terrible Old Man", year: 1920 },
+            { title: "The Temple", year: 1920 },
+            { title: "Facts Concerning the Late Arthur Jermyn and His Family", year: 1920 },
+            { title: "The Tree", year: 1920 },
+            { title: "The Picture in the House", year: 1920 },
+            { title: "The Nameless City", year: 1921 },
+            { title: "The Quest of Iranon", year: 1921 },
+            { title: "The Ex-Peril", year: 1921 },
+            { title: "The Crawling Chaos", year: 1921 },
+            { title: "The Lurking Fear", year: 1922 },
+            { title: "The Hound", year: 1922 },
+            { title: "The Rats in the Walls", year: 1923 },
+            { title: "The Unnamable", year: 1923 },
+            { title: "The Festival", year: 1923 },
+            { title: "The Shunned House", year: 1924 },
+            { title: "The Horror at Red Hook", year: 1925 },
+            { title: "He", year: 1925 },
+            { title: "In the Vault", year: 1925 },
+            { title: "Cool Air", year: 1926 },
+            { title: "The Call of Cthulhu", year: 1926 },
+            { title: "The Silver Key", year: 1926 },
+            { title: "The Strange High House in the Mist", year: 1926 },
+            { title: "Pickman's Model", year: 1926 },
+            { title: "The Dream-Quest of Unknown Kadath", year: 1926 },
+            { title: "The Case of Charles Dexter Ward", year: 1927 },
+            { title: "The Colour Out of Space", year: 1927 },
+            { title: "The Descendant", year: 1927 },
+            { title: "The History of the Necronomicon", year: 1927 },
+            { title: "The Very Old Folk", year: 1927 },
+            { title: "Ibid", year: 1928 },
+            { title: "The Dunwich Horror", year: 1928 },
+            { title: "The Whisperer in Darkness", year: 1930 },
+            { title: "At the Mountains of Madness", year: 1931 },
+            { title: "The Shadow Over Innsmouth", year: 1931 },
+            { title: "The Dreams in the Witch House", year: 1932 },
+            { title: "The Thing on the Doorstep", year: 1933 },
+            { title: "The Book", year: 1933 },
+            { title: "The Evil Clergyman", year: 1933 },
+            { title: "The Quest of the Ghoor", year: 1934 },
+            { title: "The Tree on the Hill", year: 1934 },
+            { title: "The Shadow Out of Time", year: 1934 },
+            { title: "The Haunter of the Dark", year: 1935 }
+        ];
+
+        const tableBody = document.getElementById('storyTableBody');
+        const searchInput = document.getElementById('searchInput');
+        const titleHeader = document.getElementById('titleHeader');
+        const yearHeader = document.getElementById('yearHeader');
+        const clearButton = document.getElementById('clearButton');
+        let sortOrder = { column: 'year', direction: 'asc' };
+
+        // Load saved state from localStorage, initializing with empty objects
+        const savedData = JSON.parse(localStorage.getItem('loveCraftData')) || {};
+
+        function renderTable(data) {
+            tableBody.innerHTML = '';
+            data.forEach((story, index) => {
+                const row = document.createElement('tr');
+                row.classList.add('hover:bg-gray-100', 'transition-colors', 'duration-150');
+                
+                const storyData = savedData[story.title] || {};
+                const isRead = storyData.read || false;
+                const score = storyData.score || '';
+                const comments = storyData.comments || '';
+                
+                row.innerHTML = `
+                    <td class="p-4 text-sm font-medium text-gray-900 break-words">${story.title}</td>
+                    <td class="p-4 text-sm text-gray-500">${story.year}</td>
+                    <td class="p-4 text-center">
+                        <input type="checkbox" data-title="${story.title}" data-field="read" ${isRead ? 'checked' : ''} class="read-checkbox h-5 w-5 rounded-md text-blue-600 bg-gray-100 border-gray-300 focus:ring-blue-500">
+                    </td>
+                    <td class="p-4 text-center">
+                        <input type="number" data-title="${story.title}" data-field="score" value="${score}" min="1" max="10" placeholder="-" class="w-16 p-2 text-center rounded-md border border-gray-300 focus:outline-none focus:border-blue-500 text-gray-700">
+                    </td>
+                    <td class="p-4">
+                        <textarea data-title="${story.title}" data-field="comments" rows="2" placeholder="Your notes..." class="w-full p-2 text-sm rounded-md border border-gray-300 focus:outline-none focus:border-blue-500 resize-none text-gray-700">${comments}</textarea>
+                    </td>
+                `;
+                tableBody.appendChild(row);
+            });
+            updateSortIcons();
+        }
+
+        function filterTable() {
+            const searchTerm = searchInput.value.toLowerCase();
+            const filteredStories = stories.filter(story => 
+                story.title.toLowerCase().includes(searchTerm)
+            );
+            
+            sortData(filteredStories);
+        }
+
+        function sortData(data) {
+            data.sort((a, b) => {
+                const aValue = a[sortOrder.column];
+                const bValue = b[sortOrder.column];
+
+                if (aValue < bValue) return sortOrder.direction === 'asc' ? -1 : 1;
+                if (aValue > bValue) return sortOrder.direction === 'asc' ? 1 : -1;
+                return 0;
+            });
+            renderTable(data);
+        }
+
+        function updateSortIcons() {
+            document.querySelectorAll('.sort-icon').forEach(icon => icon.textContent = '');
+            const header = document.getElementById(`${sortOrder.column}Header`);
+            if (header) {
+                const icon = header.querySelector('.sort-icon');
+                icon.textContent = sortOrder.direction === 'asc' ? '▲' : '▼';
+            }
+        }
+
+        function saveData(title, field, value) {
+            if (!savedData[title]) {
+                savedData[title] = {};
+            }
+            savedData[title][field] = value;
+            localStorage.setItem('loveCraftData', JSON.stringify(savedData));
+        }
+
+        // Event Listeners
+        searchInput.addEventListener('input', filterTable);
+
+        titleHeader.addEventListener('click', () => {
+            sortOrder.column = 'title';
+            sortOrder.direction = sortOrder.direction === 'asc' ? 'desc' : 'asc';
+            filterTable();
+        });
+
+        yearHeader.addEventListener('click', () => {
+            sortOrder.column = 'year';
+            sortOrder.direction = sortOrder.direction === 'asc' ? 'desc' : 'asc';
+            filterTable();
+        });
+        
+        tableBody.addEventListener('change', (event) => {
+            const target = event.target;
+            const title = target.dataset.title;
+            const field = target.dataset.field;
+            let value = target.value;
+            if (target.type === 'checkbox') {
+                value = target.checked;
+            }
+            saveData(title, field, value);
+        });
+
+        tableBody.addEventListener('input', (event) => {
+            const target = event.target;
+            const title = target.dataset.title;
+            const field = target.dataset.field;
+            const value = target.value;
+            saveData(title, field, value);
+        });
+
+        clearButton.addEventListener('click', () => {
+            if (confirm("Are you sure you want to clear all data? This will erase all selections, scores, and comments.")) {
+                localStorage.removeItem('loveCraftData');
+                location.reload(); // Reload the page to reset the checkboxes
+            }
+        });
+
+        // Initial render
+        renderTable(stories);
+
+    </script>
+</body>
+</html>`;
+
+            const blob = new Blob([fileContent], { type: 'text/html' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'HPLovecraft_Checklist.html';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            statusMessage.textContent = 'Download complete! You can now find the file in your downloads folder.';
+        });
+    </script>
+</body>
+</html>
